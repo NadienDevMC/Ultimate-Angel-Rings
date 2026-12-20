@@ -7,6 +7,14 @@ on:
     paths:
       - "src/**/*.java"
       - "gradle.properties"
+      - "jitpack.yml"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+    inputs:
+      notify_test:
+        description: "Send the Discord notification even if the version tag already exists (test)"
+        type: boolean
+        default: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -48,9 +56,20 @@ jobs:
         run: ./gradlew build
 
       - name: Create Tag
+        id: tag
         run: |
           git tag v${{ steps.gradle_props.outputs.release_version }}
           git push origin v${{ steps.gradle_props.outputs.release_version }}
+          # The tag JitPack serves: <modversion>-neoforge-<mcversion>. It is new only the first time a version is
+          # built, which is also when Discord is told about it
+          jitpack_tag="${{ steps.gradle_props.outputs.mod_version }}-neoforge-$MC_VERSION"
+          if git rev-parse -q --verify "refs/tags/$jitpack_tag" > /dev/null; then
+            echo "new=false" >> $GITHUB_OUTPUT
+          else
+            git tag "$jitpack_tag"
+            git push origin "$jitpack_tag"
+            echo "new=true" >> $GITHUB_OUTPUT
+          fi
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
@@ -126,3 +145,19 @@ jobs:
           echo
           git tag "$tag"
           git push origin "$tag"
+
+      # Posts the new release to Discord. Only when this run created the version tag (so rebuilds of the same version stay
+      # silent) and the DISCORD_WEBHOOK secret exists (organization or repository secret).
+      - name: Notify Discord
+        if: ${{ steps.tag.outputs.new == 'true' || github.event.inputs.notify_test == 'true' }}
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          MOD_VERSION: ${{ steps.gradle_props.outputs.mod_version }}
+          RELEASE_VERSION: ${{ steps.gradle_props.outputs.release_version }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then echo "No DISCORD_WEBHOOK secret, skipping"; exit 0; fi
+          url="https://github.com/${{ github.repository }}/releases/tag/v$RELEASE_VERSION"
+          payload=$(jq -nc --arg title "Ultimate Angel Ring $MC_VERSION-$MOD_VERSION" --arg url "$url" \
+            --arg desc "New release for Minecraft $MC_VERSION: version $MOD_VERSION." \
+            '{embeds: [{title: $title, url: $url, description: $desc, color: 5814783}]}')
+          curl -sS --fail-with-body -H "Content-Type: application/json" -d "$payload" "$DISCORD_WEBHOOK"
