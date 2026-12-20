@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.3 
+
+### Changed
+
+- **Newer Curios versions are now accepted.** The mod requires Curios 16.0.0 or newer and no longer
+  refuses to load with a Curios version of 17 or higher.
+- The issue tracker link in the mod list now points to the right repository.
+
+## 1.0.3 (Español)
+
+### Cambiado
+
+- **Ahora se aceptan versiones más nuevas de Curios.** El mod requiere Curios 16.0.0 o superior y ya
+  no se niega a cargar con una versión de Curios 17 o superior.
+- El enlace para reportar errores de la lista de mods ahora apunta al repositorio correcto.
+
 ## 1.0.2 
 
 ### Added
