@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *
  * Esta clase cubre el caso de llevar el anillo suelto en el inventario. Cuando esta
  * equipado en el slot de Curios el modificador lo aplica Curios a traves de
- * {@code AngelRingItem#getAttributeModifiers}.
+ * {@code AngelRingItem#getDefaultCurioAttributeModifiers}.
  */
 @EventBusSubscriber(modid = UltimateAngelRings.MOD_ID)
 public class EventosMod {

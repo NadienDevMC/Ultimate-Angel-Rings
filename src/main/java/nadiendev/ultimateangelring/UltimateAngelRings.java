@@ -31,8 +31,9 @@ public class UltimateAngelRings {
         CuriosCompat.register(modEventBus);
         LOGGER.info("Compatibilidad con Curios registrada");
 
-        // Configuracion (SERVER: la controla el servidor y se sincroniza a los clientes)
-        modContainer.registerConfig(Type.SERVER, ModConfig.SPEC);
+        // Configuracion (SYNCED, el antiguo SERVER: la controla el servidor y se sincroniza a los clientes).
+        // Se conserva el nombre del archivo para no perder los ajustes de versiones anteriores.
+        modContainer.registerConfig(Type.SYNCED, ModConfig.SPEC, MOD_ID + "-server.toml");
 
         // El vuelo lo maneja EventosMod, que es @EventBusSubscriber del game bus:
         // ya no hay MobEffect que registrar en el mod bus.

@@ -3,10 +3,10 @@ package nadiendev.ultimateangelring.config;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Configuracion del mod (tipo SERVER).
+ * Configuracion del mod (tipo SYNCED).
  *
- * Al ser SERVER, el archivo vive en {@code <instancia>/config/ultimateangelring-server.toml}
- * (un mundo puede sobreescribirlo con {@code <mundo>/serverconfig/}) y NeoForge
+ * Al ser SYNCED, el archivo vive en {@code <instancia>/config/ultimateangelring-server.toml}
+ * (un mundo puede sobreescribirlo con {@code <mundo>/syncedconfig/}) y NeoForge
  * sincroniza sus valores con los clientes al conectarse, asi el servidor manda.
  */
 public final class ModConfig {

@@ -1,13 +1,9 @@
 package nadiendev.ultimateangelring.items;
 
-import com.google.common.collect.HashMultimap;
-import com.google.common.collect.Multimap;
+import nadiendev.ultimateangelring.UltimateAngelRings;
 import nadiendev.ultimateangelring.main.EventosMod;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -15,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.neoforged.neoforge.common.NeoForgeMod;
+import top.theillusivec4.curios.api.CurioAttributeModifiers;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
@@ -48,22 +45,21 @@ public class AngelRingItem extends Item implements ICurioItem {
     /**
      * Modificadores que Curios aplica mientras el anillo esta equipado.
      *
+     * Curios 17 ya no llama a getAttributeModifiers(SlotContext, Identifier, ItemStack):
+     * los modificadores se declaran aqui y Curios les anade la ranura al id.
+     *
      * neoforge:creative_flight es un BooleanAttribute: se enciende con valor 1.0
      * y operacion ADD_VALUE. Curios agrega y quita el modificador al equipar y
      * desequipar, asi que no hace falta ningun tick.
-     *
-     * 26.2: el segundo parametro es Identifier, no ResourceLocation.
      */
     @Override
-    public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext slotContext,
-                                                                                Identifier id,
-                                                                                ItemStack stack) {
-        Multimap<Holder<Attribute>, AttributeModifier> modifiers = HashMultimap.create();
-        modifiers.put(
-                NeoForgeMod.CREATIVE_FLIGHT,
-                new AttributeModifier(id, 1.0D, AttributeModifier.Operation.ADD_VALUE)
-        );
-        return modifiers;
+    public CurioAttributeModifiers getDefaultCurioAttributeModifiers(ItemStack stack) {
+        return CurioAttributeModifiers.builder()
+                .addModifier(
+                        NeoForgeMod.CREATIVE_FLIGHT,
+                        new AttributeModifier(UltimateAngelRings.loc("creative_flight"), 1.0D,
+                                AttributeModifier.Operation.ADD_VALUE))
+                .build();
     }
 
     @Override

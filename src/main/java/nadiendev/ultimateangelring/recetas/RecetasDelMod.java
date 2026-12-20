@@ -17,7 +17,7 @@ import net.minecraft.world.item.crafting.Recipe;
 
 /**
  * 26.3: las recetas ya no son un DataProvider. Se generan como entradas de un
- * RegistrySetBuilder (ver {@code GenerarDatos}) mediante {@link #create()}.
+ * registro de datapack (ver {@code GenerarDatos}) mediante {@link #create()}.
  */
 public class RecetasDelMod extends RecipeProvider {
 
