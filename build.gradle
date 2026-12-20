@@ -135,7 +135,8 @@ sourceSets {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            from components.java
+            artifactId = mod_name
+            artifact tasks.named('jar')
         }
     }
     repositories {
