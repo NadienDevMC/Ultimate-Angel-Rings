@@ -113,6 +113,7 @@ sourceSets {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
+            artifactId = mod_name
             from components.java
         }
     }

@@ -1,0 +1,7 @@
+# BUILDS THE JAR JITPACK SERVES TO THE MODS THAT COMPILE AGAINST ULTIMATE ANGEL RING
+jdk:
+  - openjdk25
+# A TAG <modversion>-neoforge-<mcversion> (EXAMPLE 1.0.3-neoforge-26.3) IS SERVED AS
+# com.github.NadienDevMC:Ultimate-Angel-Rings:<tag>
+install:
+  - ./gradlew publishToMavenLocal -x test
