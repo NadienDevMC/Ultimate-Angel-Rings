@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.3 
+
+### Fixed
+
+- The issue tracker link in the mod list now points to the right repository.
+
+## 1.0.3 (Español)
+
+### Corregido
+
+- El enlace para reportar errores de la lista de mods ahora apunta al repositorio correcto.
+
 ## 1.0.2 
 
 ### Added

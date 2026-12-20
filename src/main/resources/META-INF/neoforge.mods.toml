@@ -1,7 +1,7 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/yourname/${mod_id}/issues"
+issueTrackerURL="${issueTrackerUrl}"
 
 [[mods]]
 modId="${mod_id}"
